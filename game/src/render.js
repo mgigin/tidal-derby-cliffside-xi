@@ -54,7 +54,7 @@ function drawWindPanel(ctx, s) {
   panel(ctx, 18, 92, 252, 128);
   text(ctx, 'SEA GUST', 38, 116, 20, GOLD);
   const due = gustDue(s) && s.gust.count < GUSTS_TOTAL;
-  text(ctx, due ? `LANDS IN ${Math.max(0, Math.ceil(s.gust.nextAt - 3 - s.minute))} MIN` :
+  text(ctx, due ? 'LANDS NOW' :
     s.gust.count >= GUSTS_TOTAL ? 'ALL 6 SPENT' : `NEXT ~${s.gust.nextAt}'`,
     38, 146, 24, due ? CORAL : INK);
   text(ctx, 'SHOOT IN A GUST: +14% xG', 38, 176, 17, TEAL, 'left', 700);
@@ -91,15 +91,18 @@ function drawDilemma(ctx, s) {
     ctx.fill();
     if (s.choice === i) { ctx.strokeStyle = TEAL; ctx.lineWidth = 3; ctx.stroke(); }
     text(ctx, `${m.key} ${m.label}`, x + 120, 660, 23, INK, 'center', 900);
-    text(ctx, `xG ${(m.xg + boost).toFixed(2)} · RISK ${Math.round(m.risk * 100)}%`,
-      x + 120, 686, 17, boost ? GOLD : INK, 'center', 700);
+    const staged = m.id === 'shoot' && s.shootLine;
+    const lineXg = staged ? s.shootLine[0] : m.xg + boost;
+    const lineRisk = staged ? s.shootLine[1] : m.risk;
+    text(ctx, `xG ${lineXg.toFixed(2)} · RISK ${Math.round(lineRisk * 100)}%`,
+      x + 120, 686, 19, boost || staged ? GOLD : INK, 'center', 800);
   });
 }
 
 function drawLedger(ctx, s) {
-  panel(ctx, 340, 238, 600, 330, 20);
-  text(ctx, 'FULL-TIME RECEIPT', 640, 278, 30, GOLD, 'center', 900);
-  text(ctx, `CLIFF ${s.score[0]}–${s.score[1]} GALE`, 640, 326, 46, INK, 'center', 900);
+  panel(ctx, 300, 218, 680, 372, 20);
+  text(ctx, 'FULL-TIME RECEIPT', 640, 258, 34, GOLD, 'center', 900);
+  text(ctx, `CLIFF ${s.score[0]}–${s.score[1]} GALE`, 640, 312, 54, INK, 'center', 900);
   const rows = [
     `SHOTS ${s.shots[0]}–${s.shots[1]}    xG ${s.xg[0].toFixed(2)}–${s.xg[1].toFixed(2)}`,
     `POSSESSION ${s.poss[0]}–${s.poss[1]}    GUSTS USED ${s.gust.count}/${GUSTS_TOTAL}`,
@@ -107,13 +110,13 @@ function drawLedger(ctx, s) {
     s.score[0] > s.score[1] ? 'CLIFFSIDE XI WIN THE TIDAL DERBY' :
       s.score[0] < s.score[1] ? 'GALE TAKE THE CLIFF — REMATCH? R' : 'HONOURS EVEN ON THE CLIFF',
   ];
-  rows.forEach((r, i) => text(ctx, r, 640, 386 + i * 44, 23, i === 3 ? TEAL : INK, 'center', 800));
-  text(ctx, 'PRESS R FOR A REMATCH', 640, 540, 19, GOLD, 'center', 700);
+  rows.forEach((r, i) => text(ctx, r, 640, 374 + i * 50, 29, i === 3 ? TEAL : INK, 'center', 900));
+  text(ctx, 'PRESS R FOR A REMATCH', 640, 562, 21, GOLD, 'center', 800);
 }
 
 function drawReceipt(ctx, s) {
   panel(ctx, 18, 728, 1244, 56, 14);
-  text(ctx, s.lastReceipt, 38, 748, 19, INK, 'left', 700);
+  text(ctx, s.lastReceipt, 38, 747, 22, INK, 'left', 800);
   text(ctx, '←/→ CHOOSE · SPACE PLAY · CLICK A MOVE · P PAUSE · R RESTART',
     38, 772, 15, 'rgba(244,251,255,0.75)', 'left', 600);
   text(ctx, s.log[0] || '', 1242, 756, 17, GOLD, 'right', 700);

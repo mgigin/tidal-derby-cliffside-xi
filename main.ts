@@ -1,6 +1,8 @@
 // TIDAL DERBY: CLIFFSIDE XI — hand-in program.
-// Copies game/ and screenshots/ to the output directory and writes the
-// dossier with the kit library. Node standard library only, deterministic.
+// Revised staged frames: cover protects 3-2, shot line xG 0.38 risk 9%,
+// crowd receipt and enlarged full-time ledger. Copies game/ and
+// screenshots/ to the output directory and writes the dossier with the
+// kit library. Node standard library only, deterministic.
 import { cpSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';

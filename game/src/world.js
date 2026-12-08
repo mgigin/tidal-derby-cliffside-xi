@@ -130,13 +130,13 @@ export function clockText(s) {
 // consistent: every ledger line adds up.
 export function stagedScene(n) {
   const s = newMatch(() => 0.5);
-  if (n === 1) { // cover: peak jeopardy, 89:12, level, gust computing
-    s.scene = 'attack'; s.minute = 89.2; s.score = [2, 2];
-    s.shots = [10, 8]; s.xg = [2.10, 1.87]; s.poss = [54, 46];
+  if (n === 1) { // cover: peak jeopardy, 89:12, protecting 3-2, gust computing
+    s.scene = 'attack'; s.minute = 89.2; s.score = [3, 2];
+    s.shots = [11, 8]; s.xg = [2.41, 1.87]; s.poss = [54, 46];
     s.stamina = 41; s.gust = { count: 5, nextAt: 92, kmh: 21, dir: 1, live: false };
     s.banner = 'SEA GUST COMPUTING — WIND → 21 KM/H IN 2s';
-    s.threat = 'NEAREST THREAT: GALE #4 VOSS — 6 M, CLOSING 0.8 S';
-    s.lastReceipt = 'SHOOT NOW xG 0.31+0.14 GUST · CUTBACK xG 0.18 · COUNTER RISK 12%';
+    s.threat = 'PROTECT 3–2 OR KILL IT? GALE #4 VOSS — 6 M, CLOSING 0.8 S';
+    s.lastReceipt = 'PROTECT 3–2 OR KILL IT · SHOOT xG 0.45 · COUNTER RISK 12%';
     s.log = ['89:12 MARA #9 THROUGH ON THE RIGHT', '84:00 GUST 5/6 LANDED — 19 KM/H'];
   } else if (n === 2) { // the shot, gust bending it
     s.scene = 'shot'; s.minute = 63.67; s.score = [1, 1];
@@ -144,7 +144,8 @@ export function stagedScene(n) {
     s.stamina = 63; s.gust = { count: 4, nextAt: 70, kmh: 19, dir: 1, live: true };
     s.banner = 'SHOT 94 KM/H — GUST → 19 KM/H BENDING IT IN';
     s.threat = 'RUE #1 AT FULL STRETCH — BALL 4 M FROM LINE';
-    s.lastReceipt = 'SHOOT NOW xG 0.31 + 0.14 GUST = 0.45 · STAMINA 63';
+    s.shootLine = [0.38, 0.09];
+    s.lastReceipt = 'SHOOT NOW xG 0.38 · RISK 9% · STAMINA 63';
     s.log = ['63:40 MARA #9 SHOOTS ACROSS GOAL'];
   } else if (n === 3) { // goal, scorer and minute
     s.scene = 'goal'; s.minute = 78.08; s.score = [3, 2];
@@ -152,7 +153,7 @@ export function stagedScene(n) {
     s.stamina = 48; s.gust = { count: 5, nextAt: 84, kmh: 21, dir: 1, live: false };
     s.scorer = "MARA #9 78'";
     s.banner = "GOAL! CLIFF 3–2 GALE — MARA #9 78'";
-    s.threat = 'GALE KEEPER DOWN — BALL IN THE NET';
+    s.threat = 'CROWD ROARS — 12,400 ON THEIR FEET · BALL IN THE NET';
     s.lastReceipt = '2 + 1 GUST GOAL = 3 · xG 2.41–1.87 · SHOTS 11–8';
     s.log = ["78:05 GOAL — MARA #9, GUST-ASSISTED"];
   } else { // full-time receipt ledger
